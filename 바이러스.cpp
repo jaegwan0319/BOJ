@@ -1,43 +1,34 @@
 #include<iostream>
 #include<vector>
-#include<algorithm>
-#include<queue>
 using namespace std;
 
-int N,M;
-queue<int> q;
+int graph[101][101];
+int visited[101];
+int N; int N2;
+int ans = -1;
 
+void DFS(int now) {
+    visited[now] = 1; ans++;
+    for(int i = 1;i<=100;i++) {
+        if(graph[now][i] == 1 && visited[i] == 0) {
+            DFS(i);
+        }
+    }
+}
+
+void solve(void) {
+    cin >> N >> N2;
+    for(int i = 0;i<N2;i++) {
+        int a,b;
+        cin >> a >> b;
+        graph[a][b] = graph[b][a] = 1;
+    }
+    DFS(1);
+    cout << ans;
+}
 
 int main(void) {
     ios::sync_with_stdio(false);
     cin.tie(NULL);
-    cout.tie(NULL);
-
-    int adj[105][105]{};
-    int N,M;
-    cin>>N>>M;
-    for(int i = 0;i<M;i++) {
-        int a,b; cin>>a>>b;
-        adj[a][b] = adj[b][a] = 1;
-    }
-    bool visited[105]{};
-
-    q.push(1);
-    visited[1] = true;
-    while(!q.empty()) {
-        int x = q.front();
-        q.pop();
-        for(int i = 1;i<=N;i++) {
-            if(adj[x][i] == 1 && !visited[i]) {
-                visited[i] = true;
-                q.push(i);
-            }
-        }
-    }
-
-    int cnt = 0;
-    for(int i = 2;i<=N;i++) {
-        if(visited[i]) cnt++;
-    }
-    cout << cnt;
+    solve();
 }
