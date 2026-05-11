@@ -3,6 +3,7 @@
 using namespace std;
 
 int graph[101][101];
+vector<int> G[105];
 int visited[101];
 int N; int N2;
 int ans = -1;

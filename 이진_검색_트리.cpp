@@ -3,7 +3,7 @@
 using namespace std;
 typedef pair<int, int> pa;
 
-vector<pa> v(10005); //first는 left, second는 right.
+vector<pa> v(1000005); //first는 left, second는 right.
 int a;
 int root;
 
