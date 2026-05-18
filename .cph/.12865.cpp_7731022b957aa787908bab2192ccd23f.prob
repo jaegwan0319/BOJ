@@ -1,0 +1,1 @@
+{"name":"Local: 12865","url":"c:\\Users\\passw\\BOJ_Sol\\BOJ\\12865.cpp","tests":[{"id":1778494514113,"input":"4 7\n6 13\n4 8\n3 6\n5 12","output":""},{"id":1778495364760,"input":"4 6 \n6 1\n1 3\n1 3\n1 3","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"c:\\Users\\passw\\BOJ_Sol\\BOJ\\12865.cpp","group":"local","local":true}
