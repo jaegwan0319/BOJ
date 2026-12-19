@@ -4,7 +4,7 @@
 using namespace std;
 
 int N;
-int relation[52][52]; //맞다면 1 아니라면 0
+int relations[52][52]; //맞다면 1 아니라면 0
 
 void solve(void) {
     cin >> N;
@@ -14,10 +14,10 @@ void solve(void) {
             char temp;
             cin >> temp;
             if(temp == 'N') {
-                relation[i][j] = relation[j][i] = 60;
+                relations[i][j] = relations[j][i] = 60;
             }
             else {
-                relation[i][j] = relation[j][i] = 1;
+                relations[i][j] = relations[j][i] = 1;
             }
         }
     }
@@ -26,7 +26,7 @@ void solve(void) {
     for(int k = 0;k<N;k++) {
         for(int i = 0;i<N;i++) {
             for(int j = 0;j<N;j++) {
-                relation[i][j] = min(relation[i][j], relation[i][k] + relation[k][j]);
+                relations[i][j] = min(relations[i][j], relations[i][k] + relations[k][j]);
             }
         }
     }
@@ -36,7 +36,7 @@ void solve(void) {
         int sum = 0;
         for(int j = 0;j<N;j++) {
             if(i==j) continue;
-            if(relation[i][j] <= 2) {
+            if(relations[i][j] <= 2) {
                 sum++;
             }
         }
